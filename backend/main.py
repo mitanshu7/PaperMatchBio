@@ -151,7 +151,30 @@ def search_by_known_id(doi: str, filter: str = "") -> list[dict]:
 
     return results
 
+################################################################################
 
+@app.get("/search_by_unknown_id")
+def search_by_unknown_id(doi: str, filter: str = "") -> list[dict]:
+
+    try:
+        # Search arxiv for paper details
+        paper = fetch_paper_by_doi(doi)
+    
+    # Return error for missing information in crossref
+    # Abstract key was missing in response, and returned None
+    except pydantic_core._pydantic_core.ValidationError:
+        raise HTTPException(status_code=404, detail="Abstract not found in Crossref")
+        
+    # Crossref does not have the doi, and hence requests raises for status
+    except requests.exceptions.HTTPError:
+        raise HTTPException(status_code=404, detail="DOI not found in Crossref")
+        
+    # Embed abstract
+    embedding = embed_text(paper.abstract)
+
+    results = search_by_vector(vector=embedding, filter=filter)
+
+    return results
 ################################################################################
 
 
@@ -203,7 +226,7 @@ def search(request: TextRequest) -> list[dict]:
     id_in_text = extract_doi_from_text(text)
 
     if id_in_text:
-        results = search_by_id(id_in_text, filter)
+        results = search_by_unknown_id(id_in_text, filter)
 
     else:
         results = search_by_text(request)
