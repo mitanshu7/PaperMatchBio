@@ -2,7 +2,7 @@ import requests
 import backoff
 import json
 import re
-from schemas import Paper
+from backend.schemas import Paper
 ################################################################################
 
 # Define doi regex pattern
