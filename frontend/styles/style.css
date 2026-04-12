@@ -234,3 +234,19 @@ select:focus {
 #to_top:hover {
     background-color: light-dark(#c7d4ff, #6366f1);
 }
+
+/*
+Source - https://stackoverflow.com/a/60847017
+Posted by Titouax
+Retrieved 2026-04-01, License - CC BY-SA 4.0
+*/
+
+.good {
+    color: green;
+    font-size: 0.75em;
+}
+
+.bad {
+    color: orangered;
+    font-size: 0.75em;
+}
