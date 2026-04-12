@@ -11,4 +11,19 @@ dependencies = [
     "pymilvus>=2.6.2",
     "python-dotenv>=1.1.1",
     "requests>=2.32.5",
+    "sentence-transformers>=5.3.0",
+    "torch>=2.11.0",
 ]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu" },
+]
+torchvision = [
+    { index = "pytorch-cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
