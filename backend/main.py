@@ -13,7 +13,7 @@ from mixedbread import Mixedbread
 from mixedbread.types.rerank_response import Data
 from pymilvus import MilvusClient
 from backend.schemas import Paper, SearchResult, TextRequest
-from utils import call_crossref, extract_doi_from_text
+from backend.utils import call_crossref, extract_doi_from_text
 
 ################################################################################
 # Configuration
